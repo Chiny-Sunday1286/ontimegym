@@ -1,0 +1,24 @@
+/* OnTime Gym — dark navy 3D aesthetic (palette from dribbble shot 26767914)
+   #010308 base · #061A4E deep navy · #1D40A2 electric · #529EC5 steel · #DDD0D4 text */
+:root{
+  --bg:#010308; --navy:#061A4E; --blue:#1D40A2; --steel:#529EC5;
+  --text:#DDD0D4; --mute:#A7B5BD; --dim:#454D59; --tan:#917665;
+  --grad:linear-gradient(92deg,#529EC5,#1D40A2 55%,#529EC5);
+  --font-h:'Space Grotesk',sans-serif; --font-b:'Archivo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-b);font-weight:400;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue);color:#fff}
+
+/* cinematic corner glow + film grain, like the shot */
+.corner-glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(52rem 40rem at 8% -10%,rgba(29,64,162,.55),transparent 65%),
+             radial-gradient(40rem 34rem at 105% 110%,rgba(6,26,78,.7),transparent 60%);}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");}
+main,header,footer{position:relative;z-index:2}
