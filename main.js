@@ -114,3 +114,16 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---- animated stat counters ---- */
+const statIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  statIO.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count, t0 = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - t0) / 1400, 1);
+    el.textContent = Math.round(target * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}), { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => statIO.observe(el));
