@@ -1,0 +1,9 @@
+name = "ontimegym"
+pages_build_output_dir = "build"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "ontimegym_leads"
+database_name = "ontimegym-leads"
+database_id = "e2cce466-0dc0-4ce9-aa21-3dd8ee5355c5"

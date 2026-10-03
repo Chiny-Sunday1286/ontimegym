@@ -115,6 +115,38 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+/* ---- lead capture form -> /api/subscribe (D1) ---- */
+const joinForm = document.getElementById('join-form');
+const joinMsg  = document.getElementById('join-msg');
+joinForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(joinForm).entries());
+  const email = (data.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    setMsg('That email doesn\'t look right — mind checking it?', 'bad'); return;
+  }
+  const btn = joinForm.querySelector('button');
+  btn.disabled = true; const was = btn.textContent; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: data.name, email, company: data.company }),
+    });
+    const res = await r.json().catch(() => ({}));
+    if (r.ok) {
+      joinForm.reset();
+      setMsg(`You're in, ${data.name.trim() || 'friend'} — your free pass is on its way. 💳`, 'ok');
+    } else setMsg(res.error || 'Something went wrong — try again?', 'bad');
+  } catch { setMsg('Network hiccup — try again in a second.', 'bad'); }
+  finally { btn.disabled = false; btn.textContent = was; }
+});
+function setMsg(text, kind) {
+  joinMsg.textContent = text;
+  joinMsg.classList.toggle('ok', kind === 'ok');
+  joinMsg.classList.toggle('bad', kind === 'bad');
+}
+
 /* ---- animated stat counters ---- */
 const statIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
