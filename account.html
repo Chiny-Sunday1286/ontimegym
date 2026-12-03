@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Access — OnTime Gym</title>
+<meta name="description" content="Sign in to OnTime Gym or create your member account. Manage your free week, tier and profile.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>">
+</head>
+<body>
+
+<div class="corner-glow"></div>
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html">ONTIME<span>GYM</span></a>
+  <nav class="nav-links">
+    <a href="index.html#benefits">Why Join</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="index.html#community">Community</a>
+  </nav>
+  <a href="account.html" class="btn btn-ghost btn-sm nav-current">Members</a>
+</header>
+
+<main class="member-wrap">
+
+  <section class="member-head">
+    <p class="eyebrow">MEMBER ACCESS</p>
+    <h1>TRAIN ON<br><span class="grad">YOUR</span> TIME.</h1>
+    <p class="lede">One account for your free week, your tier and your check-ins. No app store, no wristband — just sign in.</p>
+  </section>
+
+  <!-- signed out: tabs + forms -->
+  <section class="auth-grid" id="auth-panels" hidden>
+    <div class="card auth-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="signin" role="tab" aria-selected="true">Sign in</button>
+        <button class="tab" data-tab="signup" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="form-signin" class="auth-form" novalidate>
+        <label class="field"><span>Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="field"><span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+        </label>
+        <button class="btn btn-glow btn-block" type="submit">Sign in</button>
+        <p class="fineprint">Forgot it? Ask the front desk — an email reset is on the roadmap.</p>
+      </form>
+
+      <form id="form-signup" class="auth-form" hidden novalidate>
+        <label class="field"><span>First name</span>
+          <input type="text" name="display_name" autocomplete="given-name" maxlength="60" placeholder="Alex">
+        </label>
+        <label class="field"><span>Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="field"><span>Password</span>
+          <input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="8+ characters">
+        </label>
+        <button class="btn btn-glow btn-block" type="submit">Claim my free week</button>
+        <p class="fineprint">Free week starts the moment you sign up. No card, no commitment.</p>
+      </form>
+
+      <p class="auth-msg" id="auth-msg" role="status"></p>
+    </div>
+
+    <aside class="card auth-side">
+      <h3>WHAT YOUR ACCOUNT DOES</h3>
+      <ul class="auth-list">
+        <li><b>Free week</b> — 7 days of full 24/7 access, tracked from sign-up.</li>
+        <li><b>Tier</b> — upgrade to OnTime or Elite at the desk; it shows here instantly.</li>
+        <li><b>Profile</b> — name, email and sign-in history in one place.</li>
+      </ul>
+      <p class="fineprint">Passwords are stored as PBKDF2-SHA256 hashes — never in plain text. Sessions are signed JWTs held in an HttpOnly cookie.</p>
+    </aside>
+  </section>
+
+  <!-- signed in: account panel -->
+  <section class="card account-panel" id="account-panel" hidden>
+    <div class="acct-top">
+      <div>
+        <p class="eyebrow">SIGNED IN AS</p>
+        <h2 id="acct-name" class="acct-name">—</h2>
+        <p class="acct-email" id="acct-email">—</p>
+      </div>
+      <span class="tier-badge" id="acct-tier">trial</span>
+    </div>
+
+    <div class="acct-stats">
+      <div class="stat"><b id="acct-days">—</b><i>free week days left</i></div>
+      <div class="stat"><b id="acct-since">—</b><i>member since</i></div>
+      <div class="stat"><b id="acct-login">—</b><i>last sign-in</i></div>
+    </div>
+
+    <form id="form-profile" class="auth-form acct-edit" novalidate>
+      <label class="field"><span>Display name</span>
+        <input type="text" name="display_name" maxlength="60" placeholder="Your name">
+      </label>
+      <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+    </form>
+
+    <div class="acct-actions">
+      <a class="btn btn-glow btn-sm" href="index.html#pricing">Upgrade tier</a>
+      <button class="btn btn-ghost btn-sm" id="btn-logout" type="button">Sign out</button>
+    </div>
+    <p class="auth-msg" id="acct-msg" role="status"></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="index.html">ONTIME<span>GYM</span></a>
+      <p>Open 24/7.<br>123 Main Street, Your Town<br>(555) 010-2424</p>
+    </div>
+    <div><h4>Gym</h4><a href="index.html#benefits">Why Join</a><a href="index.html#programs">Programs</a><a href="index.html#pricing">Pricing</a><a href="index.html#trial">Free Trial</a></div>
+    <div><h4>Members</h4><a href="account.html">Sign in</a><a href="account.html#signup">Create account</a><a href="index.html#join">Free pass</a></div>
+    <div><h4>Hours</h4><p>Staffed: 6a–10p daily<br>Members: always in.<br>Holidays: always open.</p></div>
+  </div>
+  <p class="fineprint">
+    © 2026 OnTime Gym. All rights reserved.
+    Session tokens signed with <a href="https://github.com/panva/jose" rel="noopener" target="_blank">jose</a> (MIT License).
+  </p>
+</footer>
+
+<script type="module" src="account.js"></script>
+</body>
+</html>

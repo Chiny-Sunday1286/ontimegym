@@ -7,3 +7,9 @@ compatibility_flags = ["nodejs_compat"]
 binding = "ontimegym_leads"
 database_name = "ontimegym-leads"
 database_id = "e2cce466-0dc0-4ce9-aa21-3dd8ee5355c5"
+
+# member accounts (same database, clearer binding name for the auth functions)
+[[d1_databases]]
+binding = "DB"
+database_name = "ontimegym-leads"
+database_id = "e2cce466-0dc0-4ce9-aa21-3dd8ee5355c5"

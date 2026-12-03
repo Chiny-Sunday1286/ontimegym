@@ -1,5 +1,11 @@
 # Changelog — ontimegym
 
+## 2026-12-03 — member accounts
+- D1 schema for `users`, `sessions` and `auth_events` (`migrations/0001_users.sql`); passwords stored as PBKDF2-SHA256 hashes with a per-user salt.
+- Pages Functions `functions/api/auth/{signup,login,logout,me}.js` with shared helpers in `functions/_lib/auth.js`; JWT session cookies signed with `jose` (MIT), plus per-IP throttles on signup and login.
+- `account.html` + `account.js`: tabbed sign-in/create-account card, member panel with tier badge, free-week countdown, profile edit and sign out. Linked from the nav and footer.
+- Credit: session tokens handled by [jose](https://github.com/panva/jose) (MIT License).
+
 ## 2026-10-28 — go live
 - Added the `ontimegym` site to Cloudflare Pages and created the zone; Google Trust Services issued the TLS certificate at 14:44 UTC.
 - Completed registration through Cloudflare Registrar (RDAP: 2026-10-28T15:00:05Z) and bound the custom domain to the Pages project.
